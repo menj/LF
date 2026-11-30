@@ -118,7 +118,13 @@ For manual server access:
 
 ## Version-Specific Upgrade Notes
 
-### Upgrading to 2.17.1 (Latest) ✅
+### Upgrading to 2.17.2 (Latest) ✅
+
+**Status:** RELEASED — smaller covers on archive pages.
+
+- Nothing to do. Clear any page or CSS cache after updating.
+
+### Upgrading to 2.17.1 ✅
 
 **Status:** RELEASED — card text and carousel fixes.
 

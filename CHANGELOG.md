@@ -5,6 +5,11 @@ All notable changes to the Langgam Fikir WordPress theme will be documented in t
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.17.2] - 2026-11-30
+
+### Changed
+- **Smaller covers on the Publications archive and the category and topic pages.** The Archive's cover grid uses narrower columns (covers about 150px wide, six or more to a row on a desktop); the category, topic and grid-layout pages show covers at 60% of the card width, centred, as the carousel does. The status badge is compact at the bottom edge of the cover everywhere, and a cover with no image shows only its icon.
+
 ## [2.17.1] - 2026-11-24
 
 ### Changed
