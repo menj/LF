@@ -468,15 +468,16 @@ body.lf-tagline-heading .tagline {
     scroll-snap-align: start;
 }
 
-/* Smaller covers in the carousel: a book-sized thumbnail, centred, not a card-wide poster. */
-.books-grid--carousel .book-cover {
+/* Smaller covers in every book grid: a book-sized thumbnail, centred, not a card-wide poster.
+   (The Archive's cover grid gets its size from its narrower columns instead.) */
+.books-grid:not(.books-grid--covers) .book-cover {
     width: 60%;
     margin-inline: auto;
 }
 
 /* On a small cover the badge is compact and sits at the bottom edge, and a placeholder shows only
-   its icon (the title is right below it). */
-.books-grid--carousel .book-cover .book-status {
+   its icon (the title is right below it). Applies to the carousel, the grids and the Archive. */
+.books-grid .book-cover .book-status {
     top: auto;
     right: auto;
     bottom: 0.5rem;
@@ -487,7 +488,7 @@ body.lf-tagline-heading .tagline {
     padding: 0.25rem 0.5rem;
 }
 
-.books-grid--carousel .book-cover .placeholder-title {
+.books-grid .book-cover .placeholder-title {
     display: none;
 }
 
@@ -596,8 +597,9 @@ body.lf-tagline-heading .tagline {
 }
 
 .books-grid--covers {
-    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
-    gap: var(--spacing-xl) var(--spacing-lg);
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 9.5rem));
+    justify-content: center;
+    gap: var(--spacing-lg) var(--spacing-md);
 }
 
 .books-grid--covers .book-card {

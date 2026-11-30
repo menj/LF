@@ -6,7 +6,7 @@ A child theme of WordPress Twenty Twenty-Five (2025 default theme) with custom b
 
 - **Theme Name:** Langgam Fikir
 - **Parent Theme:** Twenty Twenty-Five
-- **Version:** 2.17.1
+- **Version:** 2.17.2
 - **Author:** MENJ
 - **License:** GPL v2 or later
 - **Requires WordPress:** 6.7+
@@ -282,6 +282,10 @@ body {
 ```
 
 ## Version History / Changelog
+
+### Version 2.17.2 (November 2026) — Smaller archive covers
+
+- **CHANGED:** Smaller book covers on the Publications archive and the category and topic pages
 
 ### Version 2.17.1 (November 2026) — Card text and carousel fixes
 

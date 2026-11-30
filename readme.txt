@@ -4,7 +4,7 @@ Tags: books, publishing, minimalist, clean, custom-colors, custom-menu, featured
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.17.1
+Stable tag: 2.17.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,9 @@ Go to Appearance > Theme Options > Homepage. You can set the number of featured 
 8. Admin - Book edit screen with metadata fields
 
 == Changelog ==
+
+= 2.17.2 (November 2026) =
+* CHANGED: Smaller book covers on the Publications archive and the category and topic pages
 
 = 2.17.1 (November 2026) =
 * NEW: Book subtitles restyled (bold accent rule, semi-bold uppercase label in the primary colour) on cards and book pages
