@@ -103,6 +103,8 @@ Everything is set in **Appearance > Theme Options**, a tabbed settings page. No 
 
 **Housekeeping**
 - **Plugin detection:** if Auto Justify Content, CitePress or WPS Hide Login is still active, the theme imports its settings, converts its content and switches it off.
+- **Brand fallbacks:** the bundled Langgam Fikir logo, wordmark and share card stand in for the Schema.org logo, the login logo and social share images when none is set.
+- **Development files clean-up:** `.git`, other hidden files and the `tools/` and `tests/` folders left by an FTP upload are removed from live sites, and checked again hourly.
 - **Optional WooCommerce support** and **translations** (English default, Malay included).
 
 ## File Structure
@@ -115,7 +117,7 @@ LF/
 │   ├── js/       main, showcase, webmcp, citations, citations-block, citations-admin, print,
 │   │             preferred-source, theme-options, admin
 │   ├── icons/    Monochrome social SVGs (inlined, recoloured with currentColor)
-│   ├── images/   Bundled hero photographs
+│   ├── images/   hero/ (bundled photographs), brand/ (official logo, wordmarks, share card)
 │   └── fonts/    Self-hosted WOFF2
 ├── inc/
 │   ├── setup.php, enqueue.php, post-types.php, meta-boxes.php, book-fields.php
@@ -133,6 +135,7 @@ LF/
 │   ├── pdf.php                Server PDFs with headless Chrome
 │   ├── preferred-sources.php  Google preferred sources button
 │   ├── plugin-takeover.php    Detects replaced plugins: import, convert, deactivate
+│   ├── dev-files.php          Removes development files (.git, hidden files, tools/, tests/) from live sites
 │   ├── webmcp.php, hrefmaster-integration.php, woocommerce.php
 │   └── admin/                 Theme Options page and renderers, meta boxes (book, FAQ, reviews, robots)
 ├── template-parts/content/    book-card, book-filters, resource-card, author-bio, faq-section,
@@ -141,6 +144,8 @@ LF/
 ├── *.php                      Templates: front-page, home, archive, archive-book, taxonomy-book-*,
 │                              single, single-book, page, page-about, page-contact, page-privacy,
 │                              page-sitemap, search, 404, header, footer, comments, index
+├── server/                    Server rule snippets to copy by hand (htaccess-hardening.conf)
+├── tools/                     Development self-tests (removed from live sites)
 ├── functions.php              Loader
 ├── style.css                  Theme header
 ├── readme.txt, README.md, CHANGELOG.md, UPGRADING.md

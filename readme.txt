@@ -29,6 +29,8 @@ Langgam Fikir is a professionally designed child theme of WordPress Twenty Twent
 * **Text Justification** - Justified, hyphenated article text with exclusions
 * **Agent Tools (WebMCP)** - Read-only catalogue tools for in-browser AI agents and an agent-fillable contact form
 * **Plugin Detection** - Imports settings from Auto Justify Content, CitePress and WPS Hide Login and switches them off
+* **Brand Fallbacks** - The official logo, wordmark and share card are used for Schema.org, the login screen and social shares when no Custom Logo or image is set
+* **Development Files Clean-up** - Removes .git, hidden files and the tools and tests folders that an FTP upload leaves on a live site
 * **Typography** - Kagnue for titles, Crimson Text for headings, Sabon Next LT for reading, Inter for the interface (each role changeable)
 * **WooCommerce Ready** - Optional e-commerce support
 * **Responsive and Accessible** - Phone, tablet and desktop layouts, keyboard support, 44px tap targets, reduced motion
