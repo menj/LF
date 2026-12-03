@@ -4,7 +4,7 @@ Tags: books, publishing, minimalist, clean, custom-colors, custom-menu, featured
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.16.0
+Stable tag: 2.16.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,11 @@ Go to Appearance > Theme Options > Homepage. You can set the number of featured 
 8. Admin - Book edit screen with metadata fields
 
 == Changelog ==
+
+= 2.16.1 (December 2026) =
+* NEW: Brand logo and share card bundled; used for the Schema.org logo, the login screen and social shares when no Custom Logo or image is set
+* NEW: Theme screenshot is the brand thumbnail
+* FIX: Founding year is 2025 (hero, highlights, About text); saved default wording is corrected automatically
 
 = 2.16.0 (November 2026) =
 * NEW: Print & PDF: a print stylesheet for every page (paper size, margins, text size, site name and logo, web address, date and citation at the end, link addresses), and a Print button on articles and books
@@ -498,6 +503,9 @@ Go to Appearance > Theme Options > Homepage. You can set the number of featured 
 * Typography and color system implementation
 
 == Upgrade Notice ==
+
+= 2.16.1 =
+Fixes the founding year (2025) and adds the official logo and share card as fallbacks.
 
 = 2.16.0 =
 Adds Print & PDF (Theme Options > Print & PDF) and more social profiles, including library authority records. Nothing changes until you add profiles; Print buttons appear on articles and books.

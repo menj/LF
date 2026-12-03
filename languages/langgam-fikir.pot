@@ -1320,7 +1320,7 @@ msgid "Hero eyebrow (Split and Card layouts)"
 msgstr ""
 
 #: inc/options-schema.php:183
-msgid "Independent publisher · Since 2015"
+msgid "Independent publisher · Since 2025"
 msgstr ""
 
 #: inc/options-schema.php:183
@@ -1532,7 +1532,7 @@ msgid "Highlight 3"
 msgstr ""
 
 #: inc/options-schema.php:236
-msgid "Publishing since 2015"
+msgid "Publishing since 2025"
 msgstr ""
 
 #: inc/options-schema.php:240
@@ -1669,7 +1669,7 @@ msgstr ""
 
 #: inc/options-schema.php:277
 msgid ""
-"Founded in 2015, we operate with a singular vision: to publish books that matter. In an age of fleeting digital content, we believe in the enduring power of the physical book as a technology for preserving deep thought.\n"
+"Founded in 2025, we operate with a singular vision: to publish books that matter. In an age of fleeting digital content, we believe in the enduring power of the physical book as a technology for preserving deep thought.\n"
 "\n"
 "We focus on translating key works of global philosophy and literature into Malay, while also nurturing local voices that speak with clarity and courage on contemporary issues."
 msgstr ""

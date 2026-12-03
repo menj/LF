@@ -165,6 +165,7 @@ LF/
 │   ├── js/                            main.js, admin.js, theme-options.js, showcase.js, webmcp.js, print.js, preferred-source.js, citations.js, citations-block.js, citations-admin.js
 │   ├── icons/                         Monochrome social SVGs (GPL icon pack; LinkedIn drawn for the theme, no Scribd; see its README.txt)
 │   ├── images/hero/                   Bundled hero photographs (Pexels), 1920 and 960 px
+│   ├── images/brand/                  Official logo (SVG/PNG), wordmarks, 1200x630 share card; fallbacks when no Custom Logo
 │   └── fonts/                         Self-hosted WOFF2
 ├── languages/                         .pot / .po / .mo
 ├── readme.txt
@@ -407,7 +408,7 @@ When in doubt, defer to MENJ. Brand decisions, scope decisions, and "is this in 
 
 | Field | Value |
 |---|---|
-| Latest released version | **2.16.0** |
+| Latest released version | **2.16.1** |
 | Active development phase | Phase 4 (Admin Power Features) — next |
 | In-progress phase | Phase 5 (Frontend Polish) — 3 of 8 items delivered |
 | SEO/AEO audit score | **92/100** (last assessed at v2.6.0) |

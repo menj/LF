@@ -493,7 +493,7 @@ function langgam_fikir_extra_options_schema() {
                             'photo'  => __( 'Photo', 'langgam-fikir' ),
                         ) ) ),
                         'ghost_wordmark'       => $f( 'checkbox', __( 'Large faint site name behind the hero and in the footer', 'langgam-fikir' ), 1 ),
-                        'hero_eyebrow'         => $f( 'text', __( 'Hero eyebrow (Split and Card layouts)', 'langgam-fikir' ), __( 'Independent publisher · Since 2015', 'langgam-fikir' ), __( 'A small line above the heading. Empty hides it.', 'langgam-fikir' ), array( 'allow_empty' => true ) ),
+                        'hero_eyebrow'         => $f( 'text', __( 'Hero eyebrow (Split and Card layouts)', 'langgam-fikir' ), __( 'Independent publisher · Since 2025', 'langgam-fikir' ), __( 'A small line above the heading. Empty hides it.', 'langgam-fikir' ), array( 'allow_empty' => true ) ),
                         'hero_heading'         => $f( 'text', __( 'Hero heading (Split layout)', 'langgam-fikir' ), __( 'Books that cross borders.', 'langgam-fikir' ), __( 'The large heading. The Hero Text above becomes the paragraph under it.', 'langgam-fikir' ) ),
                         'hero_photo'           => $f( 'select', __( 'Hero photo', 'langgam-fikir' ), 'library-corridor', '', array( 'choices' => array_merge(
                             langgam_fikir_hero_photos(),
@@ -546,7 +546,7 @@ function langgam_fikir_extra_options_schema() {
                         'highlights_enabled' => $f( 'checkbox', __( 'Show the highlights strip', 'langgam-fikir' ), 1 ),
                         'highlight_1'        => $f( 'text', __( 'Highlight 1', 'langgam-fikir' ), __( 'Independent Malaysian publisher', 'langgam-fikir' ), '', array( 'allow_empty' => true ) ),
                         'highlight_2'        => $f( 'text', __( 'Highlight 2', 'langgam-fikir' ), __( 'Translations and original works', 'langgam-fikir' ), '', array( 'allow_empty' => true ) ),
-                        'highlight_3'        => $f( 'text', __( 'Highlight 3', 'langgam-fikir' ), __( 'Publishing since 2015', 'langgam-fikir' ), '', array( 'allow_empty' => true ) ),
+                        'highlight_3'        => $f( 'text', __( 'Highlight 3', 'langgam-fikir' ), __( 'Publishing since 2025', 'langgam-fikir' ), '', array( 'allow_empty' => true ) ),
                     ),
                 ),
                 array(
@@ -587,7 +587,7 @@ function langgam_fikir_extra_options_schema() {
                     'fields' => array(
                         'about_lead'            => $f( 'textarea', __( 'Lead paragraph', 'langgam-fikir' ), __( 'Langgam Fikir is an independent publishing house dedicated to bringing profound narratives and critical thought to the forefront of the Malaysian literary scene.', 'langgam-fikir' ), __( 'The larger introduction under the page title.', 'langgam-fikir' ), array( 'allow_empty' => true ) ),
                         'about_mission_heading' => $f( 'text', __( 'Section heading', 'langgam-fikir' ), __( 'Our Mission', 'langgam-fikir' ), '', array( 'allow_empty' => true ) ),
-                        'about_mission_text'    => $f( 'textarea', __( 'Mission text', 'langgam-fikir' ), __( "Founded in 2015, we operate with a singular vision: to publish books that matter. In an age of fleeting digital content, we believe in the enduring power of the physical book as a technology for preserving deep thought.\n\nWe focus on translating key works of global philosophy and literature into Malay, while also nurturing local voices that speak with clarity and courage on contemporary issues.", 'langgam-fikir' ), $para, array( 'rows' => 6 ) ),
+                        'about_mission_text'    => $f( 'textarea', __( 'Mission text', 'langgam-fikir' ), __( "Founded in 2025, we operate with a singular vision: to publish books that matter. In an age of fleeting digital content, we believe in the enduring power of the physical book as a technology for preserving deep thought.\n\nWe focus on translating key works of global philosophy and literature into Malay, while also nurturing local voices that speak with clarity and courage on contemporary issues.", 'langgam-fikir' ), $para, array( 'rows' => 6 ) ),
                         'about_card1_title'     => $f( 'text', __( 'Card 1 title', 'langgam-fikir' ), __( 'Translation', 'langgam-fikir' ), '', array( 'allow_empty' => true ) ),
                         'about_card1_text'      => $f( 'textarea', __( 'Card 1 text', 'langgam-fikir' ), __( 'Bridging cultures by bringing world classics to local readers with high-fidelity translations.', 'langgam-fikir' ), '', array( 'allow_empty' => true ) ),
                         'about_card2_title'     => $f( 'text', __( 'Card 2 title', 'langgam-fikir' ), __( 'Original Works', 'langgam-fikir' ), '', array( 'allow_empty' => true ) ),
@@ -899,3 +899,39 @@ function langgam_fikir_text( $key ) {
 function langgam_fikir_paragraphs( $text ) {
     return wp_kses_post( wpautop( esc_html( $text ) ) );
 }
+
+/**
+ * One-time fix (2.16.1): the founding year is 2025, not 2015. Saved Theme Options that still
+ * carry the old default wording are corrected; anything else typed by hand is left alone.
+ */
+function langgam_fikir_fix_founding_year() {
+    if ( get_option( 'langgam_fikir_founding_year_fixed' ) ) {
+        return;
+    }
+    $options = get_option( 'langgam_fikir_options' );
+    if ( is_array( $options ) ) {
+        $map = array(
+            'Independent publisher · Since 2015' => 'Independent publisher · Since 2025',
+            'Penerbit bebas · Sejak 2015'        => 'Penerbit bebas · Sejak 2025',
+            'Publishing since 2015'              => 'Publishing since 2025',
+            'Menerbitkan sejak 2015'             => 'Menerbitkan sejak 2025',
+            'Founded in 2015, we'                => 'Founded in 2025, we',
+            'Ditubuhkan pada 2015, kami'         => 'Ditubuhkan pada 2025, kami',
+        );
+        $changed = false;
+        foreach ( array( 'hero_eyebrow', 'highlight_3', 'about_mission_text' ) as $key ) {
+            if ( isset( $options[ $key ] ) && is_string( $options[ $key ] ) ) {
+                $new = strtr( $options[ $key ], $map );
+                if ( $new !== $options[ $key ] ) {
+                    $options[ $key ] = $new;
+                    $changed         = true;
+                }
+            }
+        }
+        if ( $changed ) {
+            update_option( 'langgam_fikir_options', $options );
+        }
+    }
+    update_option( 'langgam_fikir_founding_year_fixed', 1, false );
+}
+add_action( 'init', 'langgam_fikir_fix_founding_year', 5 );

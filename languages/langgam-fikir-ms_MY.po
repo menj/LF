@@ -1484,11 +1484,11 @@ msgstr "Teks misi"
 
 #: inc/options-schema.php:277
 msgid ""
-"Founded in 2015, we operate with a singular vision: to publish books that matter. In an age of fleeting digital content, we believe in the enduring power of the physical book as a technology for preserving deep thought.\n"
+"Founded in 2025, we operate with a singular vision: to publish books that matter. In an age of fleeting digital content, we believe in the enduring power of the physical book as a technology for preserving deep thought.\n"
 "\n"
 "We focus on translating key works of global philosophy and literature into Malay, while also nurturing local voices that speak with clarity and courage on contemporary issues."
 msgstr ""
-"Ditubuhkan pada 2015, kami beroperasi dengan satu wawasan: menerbitkan buku yang bermakna. Pada zaman kandungan digital yang sekejap, kami percaya kepada kekuatan buku fizikal yang kekal sebagai teknologi untuk memelihara pemikiran yang mendalam.\n"
+"Ditubuhkan pada 2025, kami beroperasi dengan satu wawasan: menerbitkan buku yang bermakna. Pada zaman kandungan digital yang sekejap, kami percaya kepada kekuatan buku fizikal yang kekal sebagai teknologi untuk memelihara pemikiran yang mendalam.\n"
 "\n"
 "Kami menumpukan usaha menterjemahkan karya utama falsafah dan sastera dunia ke dalam bahasa Melayu, di samping memupuk suara tempatan yang bercakap dengan jelas dan berani tentang isu semasa."
 
@@ -2882,8 +2882,8 @@ msgid "Hero eyebrow (Split and Card layouts)"
 msgstr "Baris pengantar hero (reka letak Berpecah dan Kad)"
 
 #: inc/options-schema.php:183
-msgid "Independent publisher · Since 2015"
-msgstr "Penerbit bebas · Sejak 2015"
+msgid "Independent publisher · Since 2025"
+msgstr "Penerbit bebas · Sejak 2025"
 
 #: inc/options-schema.php:183
 msgid "A small line above the heading. Empty hides it."
@@ -3058,8 +3058,8 @@ msgid "Highlight 3"
 msgstr "Sorotan 3"
 
 #: inc/options-schema.php:236
-msgid "Publishing since 2015"
-msgstr "Menerbitkan sejak 2015"
+msgid "Publishing since 2025"
+msgstr "Menerbitkan sejak 2025"
 
 #: inc/options-schema.php:256
 msgid "Publications layout"

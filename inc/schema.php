@@ -276,7 +276,8 @@ function langgam_fikir_get_meta_description() {
  * ====================================================================== */
 
 /**
- * The image for the current view: featured image, then the homepage hero image, then the logo.
+ * The image for the current view: featured image, then the uploaded homepage hero image, then
+ * the bundled share card, then the logo.
  *
  * @return array{url:string,width:int,height:int,alt:string,type:string,is_logo:bool}|null
  */
@@ -292,23 +293,18 @@ function langgam_fikir_share_image() {
     }
     $candidates[] = array( (int) langgam_fikir_get_option( 'hero_background_image' ), false );
 
-    // No featured image or upload: the bundled hero photo the homepage shows (not 'random',
-    // which would give every share a different picture).
-    $hero = (string) langgam_fikir_get_option( 'hero_photo' );
+    // No featured image or upload: the bundled Langgam Fikir share card (1200 x 630, the size
+    // Facebook, LinkedIn and X use for large previews).
     if ( ! ( is_singular() && has_post_thumbnail( get_queried_object_id() ) ) && ! (int) langgam_fikir_get_option( 'hero_background_image' )
-        && isset( langgam_fikir_hero_photos()[ $hero ] ) ) {
-        $file = LANGGAM_FIKIR_DIR . '/assets/images/hero/' . $hero . '-1920.jpg';
-        $size = file_exists( $file ) ? @getimagesize( $file ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors
-        if ( $size ) {
-            return $image = array(
-                'url'     => LANGGAM_FIKIR_URI . '/assets/images/hero/' . $hero . '-1920.jpg',
-                'width'   => (int) $size[0],
-                'height'  => (int) $size[1],
-                'alt'     => langgam_fikir_hero_photos()[ $hero ],
-                'type'    => 'image/jpeg',
-                'is_logo' => false,
-            );
-        }
+        && is_readable( LANGGAM_FIKIR_DIR . '/assets/images/brand/lf-share.jpg' ) ) {
+        return $image = array(
+            'url'     => LANGGAM_FIKIR_URI . '/assets/images/brand/lf-share.jpg',
+            'width'   => 1200,
+            'height'  => 630,
+            'alt'     => get_bloginfo( 'name' ) . ( get_bloginfo( 'description' ) ? ': ' . get_bloginfo( 'description' ) : '' ),
+            'type'    => 'image/jpeg',
+            'is_logo' => false,
+        );
     }
 
     $candidates[] = array( (int) get_theme_mod( 'custom_logo' ), true );
@@ -502,6 +498,19 @@ function langgam_fikir_schema_organization_node() {
     }
 
     $logo = langgam_fikir_schema_image( get_theme_mod( 'custom_logo' ), 'full', langgam_fikir_schema_id( 'logo' ) );
+    if ( ! $logo && is_readable( LANGGAM_FIKIR_DIR . '/assets/images/brand/lf-logo-600.png' ) ) {
+        // No Custom Logo: the bundled square Langgam Fikir logo.
+        $url  = LANGGAM_FIKIR_URI . '/assets/images/brand/lf-logo-600.png';
+        $logo = array(
+            '@type'      => 'ImageObject',
+            '@id'        => langgam_fikir_schema_id( 'logo' ),
+            'url'        => $url,
+            'contentUrl' => $url,
+            'width'      => 600,
+            'height'     => 600,
+            'caption'    => get_bloginfo( 'name' ),
+        );
+    }
     if ( $logo ) {
         $org['logo']  = $logo;
         $org['image'] = array( '@id' => $logo['@id'] );

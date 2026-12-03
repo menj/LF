@@ -118,7 +118,14 @@ For manual server access:
 
 ## Version-Specific Upgrade Notes
 
-### Upgrading to 2.16.0 (Latest) ✅
+### Upgrading to 2.16.1 (Latest) ✅
+
+**Status:** RELEASED — brand assets, founding year.
+
+- Nothing to do. On the first page load the theme changes "Since 2015", "Publishing since 2015" and "Founded in 2015" to 2025 in saved Theme Options, if they still hold the original default wording. Check **Theme Options > Homepage** and **About & Contact Pages** if you had typed your own text.
+- Without a Custom Logo, the login screen now shows the Langgam Fikir wordmark and the Schema.org data uses the square logo. Set a Custom Logo (Appearance > Editor > Site Identity) to override both.
+
+### Upgrading to 2.16.0 ✅
 
 **Status:** RELEASED — Print & PDF, more social profiles.
 
@@ -168,7 +175,7 @@ For manual server access:
 - **Palette:** Folio is the new default where no palette has been saved. A site that already saved Earth keeps it; choose Folio in Theme Options → Design if you want the new look.
 - **Homepage:** the hero is now the Split layout (heading and text beside the latest book covers, or a photo), with a highlights strip below it and Latest Publications as a swipeable row. Theme Options → Homepage: choose **Banner** as the Hero layout to keep the previous full-width photo hero, **Grid** as the Publications layout to keep the grid, and switch off the highlights strip or the faint site name if you do not want them.
 - Optional and off by default: announcement bar, call-to-action band, header button (Theme Options → Homepage). Fill them in to show them.
-- Check the highlights strip wording (defaults: "Independent Malaysian publisher", "Translations and original works", "Publishing since 2015") and the hero eyebrow and heading; edit them to suit.
+- Check the highlights strip wording (defaults: "Independent Malaysian publisher", "Translations and original works", "Publishing since 2025") and the hero eyebrow and heading; edit them to suit.
 - Publications archive: the book search and cover-first grid are automatic.
 - The Malay translation (ms_MY) now covers the front end and admin. English (en_US) stays the default; the translation applies only if the site language is set to Bahasa Melayu.
 
