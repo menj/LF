@@ -901,7 +901,7 @@ function langgam_fikir_paragraphs( $text ) {
 }
 
 /**
- * One-time fix (2.16.1): the founding year is 2025, not 2015. Saved Theme Options that still
+ * One-time fix (2.17.2): the founding year is 2025, not 2015. Saved Theme Options that still
  * carry the old default wording are corrected; anything else typed by hand is left alone.
  */
 function langgam_fikir_fix_founding_year() {
