@@ -34,7 +34,8 @@ function langgam_fikir_login_layout() {
 }
 
 /**
- * URL of the logo shown above the form: the Custom Logo, then the Site Icon, else ''.
+ * URL of the logo shown above the form: the Custom Logo, then the bundled Langgam Fikir
+ * wordmark (assets/images/brand/), then the Site Icon.
  */
 function langgam_fikir_login_logo_url() {
     $logo_id = (int) get_theme_mod( 'custom_logo' );
@@ -44,7 +45,17 @@ function langgam_fikir_login_logo_url() {
             return $url;
         }
     }
+    if ( langgam_fikir_login_uses_brand_logo() ) {
+        return get_stylesheet_directory_uri() . '/assets/images/brand/lf-wordmark.png';
+    }
     return (string) get_site_icon_url( 256 );
+}
+
+/**
+ * Whether the login shows the bundled wordmark (no Custom Logo set).
+ */
+function langgam_fikir_login_uses_brand_logo() {
+    return ! (int) get_theme_mod( 'custom_logo' ) && is_readable( get_stylesheet_directory() . '/assets/images/brand/lf-wordmark.png' );
 }
 
 /**
@@ -139,6 +150,9 @@ function langgam_fikir_login_body_class( $classes ) {
     $classes[] = 'lf-login';
     $classes[] = 'lf-login--' . langgam_fikir_login_layout();
     $classes[] = langgam_fikir_login_logo_url() ? 'lf-login-has-logo' : 'lf-login-no-logo';
+    if ( langgam_fikir_login_uses_brand_logo() ) {
+        $classes[] = 'lf-login-brand-logo';
+    }
     if ( langgam_fikir_login_photo_url() ) {
         $classes[] = 'lf-login-has-photo';
     }

@@ -5,6 +5,24 @@ All notable changes to the Langgam Fikir WordPress theme will be documented in t
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.17.2] - 2026-12-03
+
+### Added
+- **Brand assets** in `assets/images/brand/`, from the official Langgam Fikir logo and thumbnail:
+  - `lf-logo.svg` (vector), `lf-logo.png` and `lf-logo-600.png`: the square logo, a gold vertical wordmark on black.
+  - `lf-wordmark-vertical.png` and `lf-wordmark.png`: the wordmark on a transparent background, upright and turned horizontal.
+  - `lf-share.jpg`: the 1200 × 630 share card (LANGGAM FIKIR, gold rule, "Dari Aksara Ke Angkasa").
+- **Logo fallbacks** when no Custom Logo is set:
+  - the Schema.org Organization logo is the square logo (600 × 600);
+  - the login screen shows the horizontal wordmark, in a wide box of its own.
+- **Share image fallback:** pages with no featured image (and no uploaded hero image) share the brand card instead of a bundled hero photo.
+
+### Changed
+- **Theme screenshot** (`screenshot.png`, Appearance > Themes) is now the brand thumbnail.
+
+### Fixed
+- **Founding year is 2025**, not 2015: the hero eyebrow ("Independent publisher · Since 2025"), the third highlight ("Publishing since 2025") and the About mission text, with their Malay versions. Saved Theme Options still holding the old default wording are corrected once on update; text typed by hand is left alone.
+
 ## [2.17.1] - 2026-11-24
 
 ### Changed

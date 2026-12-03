@@ -6,7 +6,7 @@ A child theme of WordPress Twenty Twenty-Five (2025 default theme) with custom b
 
 - **Theme Name:** Langgam Fikir
 - **Parent Theme:** Twenty Twenty-Five
-- **Version:** 2.17.1
+- **Version:** 2.17.2
 - **Author:** MENJ
 - **License:** GPL v2 or later
 - **Requires WordPress:** 6.7+
@@ -282,6 +282,12 @@ body {
 ```
 
 ## Version History / Changelog
+
+### Version 2.17.2 (December 2026) — Brand assets
+
+- **NEW:** Official logo, wordmark and share card in `assets/images/brand/`, used as fallbacks for the Schema.org logo, the login screen and social shares
+- **NEW:** Brand thumbnail as the theme screenshot
+- **FIX:** Founding year 2025 in the default texts, and in saved settings that still held the old default
 
 ### Version 2.17.1 (November 2026) — Card text and carousel fixes
 

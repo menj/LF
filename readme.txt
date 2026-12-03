@@ -4,7 +4,7 @@ Tags: books, publishing, minimalist, clean, custom-colors, custom-menu, featured
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.17.1
+Stable tag: 2.17.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,11 @@ Go to Appearance > Theme Options > Homepage. You can set the number of featured 
 8. Admin - Book edit screen with metadata fields
 
 == Changelog ==
+
+= 2.17.2 (December 2026) =
+* NEW: Brand logo and share card bundled; used for the Schema.org logo, the login screen and social shares when no Custom Logo or image is set
+* NEW: Theme screenshot is the brand thumbnail
+* FIX: Founding year is 2025 (hero, highlights, About text); saved default wording is corrected automatically
 
 = 2.17.1 (November 2026) =
 * NEW: Book subtitles restyled (bold accent rule, semi-bold uppercase label in the primary colour) on cards and book pages
@@ -507,6 +512,9 @@ Go to Appearance > Theme Options > Homepage. You can set the number of featured 
 * Typography and color system implementation
 
 == Upgrade Notice ==
+
+= 2.17.2 =
+Fixes the founding year (2025) and adds the official logo and share card as fallbacks.
 
 = 2.17.0 =
 The theme now deletes development files (.git, .gitignore, other hidden files, and the tools and tests folders) from its folder on the first request after updating, and checks hourly. Local and development sites (WP_ENVIRONMENT_TYPE) keep them; so does any site that defines LANGGAM_FIKIR_KEEP_DOTFILES as true. If WP-Cron is disabled, call wp-cron.php from a server cron at least hourly.
